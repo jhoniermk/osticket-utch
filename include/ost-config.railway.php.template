@@ -1,0 +1,29 @@
+<?php
+/*********************************************************************
+    ost-config.railway.php.template
+
+    Plantilla usada por docker-entrypoint.sh para generar
+    include/ost-config.php en cada arranque del contenedor, sustituyendo
+    los marcadores __X__ por variables de entorno de Railway. El archivo
+    generado NUNCA se versiona (ver .gitignore); esta plantilla sí,
+    porque no contiene credenciales reales.
+**********************************************************************/
+
+if(!strcasecmp(basename($_SERVER['SCRIPT_NAME']),basename(__FILE__)) || !defined('INCLUDE_DIR'))
+    die('kwaheri rafiki!');
+
+define('OSTINSTALLED',TRUE);
+
+define('SECRET_SALT','__SECRET_SALT__');
+define('ADMIN_EMAIL','__ADMIN_EMAIL__');
+
+define('DBTYPE','mysql');
+define('DBHOST','__DBHOST__');
+define('DBNAME','__DBNAME__');
+define('DBUSER','__DBUSER__');
+define('DBPASS','__DBPASS__');
+
+define('TABLE_PREFIX','ost_');
+define('TRUSTED_PROXIES', '');
+define('LOCAL_NETWORKS', '127.0.0.0/24');
+define('SESSION_SESSID', 'OSTSESSID');

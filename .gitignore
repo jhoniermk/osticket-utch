@@ -1,0 +1,14 @@
+# Configuración con credenciales reales de la base de datos
+/include/ost-config.php
+
+# Instalador (debe eliminarse en producción; no se versiona)
+/setup/
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp

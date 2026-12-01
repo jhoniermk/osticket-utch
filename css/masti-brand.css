@@ -1,0 +1,206 @@
+/*
+ * Identidad visual del portal público MASTI (masti.utch.edu.co) aplicada
+ * sobre las plantillas nativas de osTicket — mismos colores y tipografías
+ * que el formulario React de referencia:
+ *   Primario  #1a6fb5 (azul institucional)
+ *   Acento    #1f9e55 (verde)
+ *   Encabezados: Space Grotesk / Texto: Manrope
+ */
+
+:root {
+  --masti-primary: #1a6fb5;
+  --masti-accent: #1f9e55;
+  --masti-amber: #f2c230;
+  --masti-text: #16283a;
+  --masti-muted: #5c6b78;
+  --masti-border: #e6eaee;
+}
+
+body {
+  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--masti-text);
+  background: var(--masti-primary) !important;
+}
+
+h1, h2, h3, h4, h5,
+.form-header h3,
+#header #logo,
+.dialog .drag-handle {
+  font-family: 'Space Grotesk', 'Manrope', sans-serif;
+}
+
+#container {
+  max-width: 1180px;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(8, 40, 70, 0.28);
+}
+
+#header {
+  background: #fff;
+  border-bottom: none;
+  padding: 14px 28px 10px;
+}
+
+#header #logo img {
+  height: 46px;
+  max-height: 46px;
+}
+
+#header a,
+#header .pull-right a {
+  color: var(--masti-primary);
+  font-weight: 600;
+}
+
+#nav {
+  background: #fff;
+  padding: 0 20px 10px;
+  border-bottom: 1px solid var(--masti-border);
+}
+
+#nav li a {
+  color: var(--masti-muted);
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 8px 14px;
+}
+
+#nav li a.active,
+#nav li a:hover {
+  color: var(--masti-primary);
+  background: rgba(26, 111, 181, 0.07);
+}
+
+#content {
+  background: #fff;
+  padding: 24px 28px;
+}
+
+a {
+  color: var(--masti-primary);
+}
+
+.button, input[type="submit"], button[type="submit"],
+.ui.primary.button, .action-button.primary {
+  background: var(--masti-primary) !important;
+  border-color: var(--masti-primary) !important;
+  color: #fff !important;
+  border-radius: 6px !important;
+  font-weight: 600;
+}
+
+.button:hover, input[type="submit"]:hover, button[type="submit"]:hover {
+  filter: brightness(0.92);
+}
+
+.required .error,
+span.error {
+  color: #d33;
+}
+
+fieldset.field, .field-label label, label {
+  color: var(--masti-text);
+}
+
+input[type="text"], input[type="email"], input[type="tel"],
+input[type="password"], textarea, select {
+  border: 1px solid #ccd4db;
+  border-radius: 5px;
+  color: var(--masti-text);
+}
+
+input[type="text"]:focus, input[type="email"]:focus, select:focus, textarea:focus {
+  border-color: var(--masti-primary);
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(26, 111, 181, 0.15);
+}
+
+.form-header {
+  border-bottom: 1px solid var(--masti-border);
+  padding-bottom: 10px;
+}
+
+#footer, .footer {
+  color: var(--masti-muted);
+  text-align: center;
+}
+
+/*
+ * Página de inicio (index.php): osTicket reserva una barra lateral flotante
+ * fija con botones "Open a New Ticket / Check Ticket Status" (sidebar.tmpl.php)
+ * y limita el contenido principal a 565px de ancho — redundante con nuestras
+ * pestañas de navegación superiores y demasiado angosto para la cuadrícula
+ * de tarjetas de servicios. Se oculta la barra lateral y se libera el ancho.
+ */
+#landing_page .sidebar {
+  display: none;
+}
+
+#landing_page .main-content {
+  width: 100%;
+  float: none;
+}
+
+#landing_page {
+  display: block;
+}
+
+.masti-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin: 20px 0;
+}
+
+@media (max-width: 900px) {
+  .masti-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .masti-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+.masti-card {
+  display: block;
+  padding: 18px 10px 14px;
+  text-align: center;
+  background: #fff;
+  border: 1px solid rgba(15, 52, 82, 0.08);
+  border-radius: 18px;
+  box-shadow: 0 1px 2px rgba(15, 52, 82, 0.04);
+  text-decoration: none;
+}
+
+.masti-card img {
+  height: 84px;
+  width: 84px;
+}
+
+.masti-card div {
+  margin-top: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: #1c3a5e;
+}
+
+.masti-section-title {
+  text-align: center;
+  color: var(--masti-primary);
+  font-family: 'Space Grotesk', sans-serif;
+  margin-top: 34px;
+}
+
+.masti-underline {
+  text-align: center;
+  margin: 0 auto 8px;
+  width: 96px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--masti-accent), var(--masti-amber));
+  border-radius: 2px;
+}
